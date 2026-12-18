@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity"
+    android:orientation="vertical"
+    android:background="#124734"
+    android:padding="16dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Świąteczne Memory"
+        android:textSize="28dp"
+        android:textStyle="bold"
+        android:textColor="@color/white"
+        android:gravity="center"
+        android:layout_marginTop="24dp"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Odnajdź wszystkie pary!"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_marginBottom="24dp"/>
+
+    <TextView
+        android:id="@+id/txtMoves"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Liczb prób: 0"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:gravity="center" />
+
+
+    <TextView
+        android:id="@+id/txtPairs"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Znalezione pary: 0 / 3"
+        android:textColor="@color/white"
+        android:textSize="20sp"
+        android:gravity="center"
+        android:layout_marginBottom="24sp"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/card0"
+
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:backgroundTint="#B71C1C"
+            android:text="?"
+            android:textColor="@color/white"
+            app:cornerRadius="10dp"
+            android:textSize="36sp" />
+
+        <Button
+            android:id="@+id/card1"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:backgroundTint="#B71C1C"
+            android:textColor="@color/white"
+            android:text="?"
+            app:cornerRadius="10dp"
+            android:textSize="36sp"/>
+
+        <Button
+            android:id="@+id/card2"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:backgroundTint="#B71C1C"
+            android:textColor="@color/white"
+            android:text="?"
+            app:cornerRadius="10dp"
+            android:textSize="36sp"/>
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/card3"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:backgroundTint="#B71C1C"
+            android:textColor="@color/white"
+            android:text="?"
+            app:cornerRadius="10dp"
+            android:textSize="36sp"/>
+
+        <Button
+            android:id="@+id/card4"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:backgroundTint="#B71C1C"
+            android:textColor="@color/white"
+            android:text="?"
+            app:cornerRadius="10dp"
+            android:textSize="36sp"/>
+
+        <Button
+            android:id="@+id/card5"
+            android:layout_width="0dp"
+            android:layout_height="110dp"
+            android:layout_weight="1"
+            android:layout_margin="4dp"
+            android:backgroundTint="#B71C1C"
+            android:textColor="@color/white"
+            android:text="?"
+            app:cornerRadius="10dp"
+            android:textSize="36sp"/>
+
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnNewGame"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#fbc02d"
+        android:textColor="#124734"
+        android:text="Nowa gra"
+        android:textSize="18sp"
+        android:layout_marginTop="24dp"/>
+
+
+</LinearLayout>

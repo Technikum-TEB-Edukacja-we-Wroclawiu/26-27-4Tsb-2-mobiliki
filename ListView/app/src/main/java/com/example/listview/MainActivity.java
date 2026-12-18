@@ -10,6 +10,7 @@ import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -54,6 +55,13 @@ public class MainActivity extends AppCompatActivity {
                 EditText editText = findViewById(R.id.editText);
                 editText.setText(list.get(position));
                 index = position;
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                builder.setTitle("Informacje");
+                builder.setMessage(list.get(position));
+                builder.setPositiveButton("OK", null);
+                builder.setCancelable(false);
+                builder.create().show();
             }
         });
 
