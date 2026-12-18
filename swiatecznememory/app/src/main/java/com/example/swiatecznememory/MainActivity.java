@@ -1,11 +1,13 @@
 package com.example.swiatecznememory;
 
+import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -30,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
     private int secondCard = -1;
     private boolean isBusy = false;
     private int finds = 0;
-    private int attempts = 0; 
+    private int attempts = 0;
     private Handler handler = new Handler(Looper.getMainLooper());
 
     @Override
@@ -64,20 +66,27 @@ public class MainActivity extends AppCompatActivity {
 
         Button newGame = findViewById(R.id.btnNewGame);
         newGame.setOnClickListener(v -> {
-            for(Button button: cards){
-                button.setText("?");
-            }
-            isBusy = false;
-            finds = 0;
-            secondCard = -1;
-            firstCard = -1;
-            txtMoves.setText("Liczba prób: 0");
-            txtPairs.setText("Znalezione pary 0 / 3");
-
-            Collections.shuffle(Arrays.asList(symbols));
-
+            newGame();
         });
 
+    }
+
+    private void newGame(){
+        for(Button button: cards){
+            button.setText("?");
+        }
+        isBusy = false;
+        finds = 0;
+        attempts = 0;
+        secondCard = -1;
+        firstCard = -1;
+        txtMoves.setText("Liczba prób: 0");
+        txtPairs.setText("Znalezione pary 0 / 3");
+        for(Button b: cards){
+            b.setEnabled(true);
+        }
+
+        Collections.shuffle(Arrays.asList(symbols));
     }
 
     private void flipCard(int index){
@@ -98,6 +107,8 @@ public class MainActivity extends AppCompatActivity {
     private void checkPair() {
 
         isBusy = true;
+        attempts++;
+        txtMoves.setText(String.format("Liczba prób: %d", attempts));
 
         if(symbols[firstCard].equals(symbols[secondCard])){
             cards[firstCard].setEnabled(false);
@@ -107,6 +118,10 @@ public class MainActivity extends AppCompatActivity {
             firstCard = -1;
             secondCard = -1;
             isBusy = false;
+
+            if(finds == cards.length / 2){
+                showDialog();
+            }
         }else{
             handler.postDelayed(() -> {
                 cards[firstCard].setText("?");
@@ -120,5 +135,22 @@ public class MainActivity extends AppCompatActivity {
 
 
 
+    }
+
+
+    private void showDialog(){
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+        builder.setTitle("Gratulacje");
+        builder.setMessage(String.format("Odnaleziono wszystkie pary \n Liczba prób %d \n Wesołych Świąt!", attempts));
+        builder.setPositiveButton("Nowa gra", new DialogInterface.OnClickListener() {
+            @Override
+            public void onClick(DialogInterface dialog, int which) {
+                newGame();
+            }
+        });
+        builder.setNegativeButton("Zamknij", null);
+        builder.setCancelable(false);
+        builder.show();
     }
 }
